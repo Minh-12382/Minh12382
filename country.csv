@@ -1,0 +1,230 @@
+countryid,country_name,Continent,Land_area (km2)
+1,Afghanistan,Asia,652867
+2,Albania,Europe ,28748
+3,Algeria,Africa ,2382000
+4,American Samoa,Pacific,200
+5,Andorra,Europe ,4676
+6,Angola,Africa ,1247000
+7,Anguilla,South America,102
+8,Antigua and Barbuda,South America,440
+9,Argentina,South America,2780000
+10,Armenia,Europe ,29743
+11,Aruba,South America,179
+12,Australia,Australia,7688000
+13,Austria,Europe ,83871
+14,Azerbaijan,Europe ,86600
+15,Bahamas,South America,13880
+16,Bahrain,Asia,787
+17,Bangladesh,Asia,148460 
+18,Barbados,South America,430
+19,Belarus,Europe ,207600
+20,Belgium,Europe ,30688
+21,Belize,South America,22966
+22,Benin,Africa ,114763
+23,Bermuda,South America,53
+24,Bhutan,Asia,38394
+25,Bolivia,South America,1099000
+26,Bosnia and Herzegovina,Europe ,51209
+27,Botswana,Africa ,581730 
+28,Brazil,South America,8510000
+29,British Virgin Islands,South America,153
+30,Brunei,Asia,5765
+31,Bulgaria,Europe ,110994
+32,Burkina Faso,Africa ,274223 
+33,Burundi,Africa ,27834
+34,Côte d’Ivoire,Africa ,322462
+35,Cabo Verde,Africa ,4033 
+36,Cambodia,Asia,181035
+37,Cameroon,Africa ,475442 
+38,Canada,North America,9985000
+39,Caribbean Netherlands,South America,328
+40,Cayman Islands,South America,260
+41,Central African Republic,Africa ,623000
+42,Chad,Africa ,1284000
+43,Chile,South America,756626
+44,China,Asia,9597000
+45,Colombia,South America,1142000
+46,Comoros,Africa ,1862
+47,Congo,Africa ,2345000
+48,Cook Islands,Pacific,236
+49,Costa Rica,South America,51100
+50,Croatia,Europe ,56594
+51,Cuba,South America,109884
+52,Curaçao,South America,444
+53,Cyprus,Europe ,9251
+54,Czech Republic (Czechia),Europe ,78871
+55,Denmark,Europe ,42952
+56,Djibouti,Africa ,23200
+57,Dominica,South America,750
+58,Dominican Republic,South America,48442
+59,DR Congo,Africa ,2345000
+60,Ecuador,South America,283561
+61,Egypt,Africa ,1010408
+62,El Salvador,South America,21041
+63,Equatorial Guinea,Africa ,28051
+64,Eritrea,Africa ,117600
+65,Estonia,Europe ,45335
+66,Eswatini,Africa ,17364
+67,Ethiopia,Africa ,1112000
+68,Faeroe Islands,Europe ,1399
+69,Falkland Islands,South America,12173
+70,Fiji,Pacific,18275
+71,Finland,Europe ,338462 
+72,France,Europe ,632702
+73,French Guiana,South America,84000
+74,French Polynesia,Pacific,4167
+75,Gabon,Africa ,267667
+76,Gambia,Africa ,11300
+77,Georgia,Europe ,69700
+78,Germany,Europe ,357022
+79,Ghana,Africa ,238533
+80,Gibraltar,Europe ,7
+81,Greece,Europe ,131957 
+82,Greenland,North America,2166000
+83,Grenada,South America,344
+84,Guadeloupe,South America,1628
+85,Guam,Pacific,549
+86,Guatemala,South America,108890
+87,Guinea,Africa ,245836
+88,Guinea-Bissau,Africa ,36125
+89,Guyana,South America,214970
+90,Haiti,South America,27750
+91,Holy See,Europe ,
+92,Honduras,South America,112492
+93,Hong Kong,Asia,2755
+94,Hungary,Europe ,93030
+95,Iceland,Europe ,103125
+96,India,Asia,3287263
+97,Indonesia,Asia,1904569
+98,Iran,Asia,1648195
+99,Iraq,Asia,437072
+100,Ireland,Europe ,84421
+101,Isle of Man,Europe ,572
+102,Israel,Europe ,22072
+103,Italy,Europe ,301340
+104,Jamaica,South America,10991
+105,Japan,Asia,377975 
+106,Jordan,Asia,89342
+107,Kazakhstan,Asia,2724900
+108,Kenya,Africa ,580367
+109,Kiribati,Pacific,811
+110,Kuwait,Asia,17818 
+111,Kyrgyzstan,Asia,200105
+112,Laos,Asia,236800
+113,Latvia,Europe ,64589
+114,Lebanon,Asia,10452 
+115,Lesotho,Africa ,30355
+116,Liberia,Africa ,43000
+117,Libya,Asia,1759541
+118,Liechtenstein,Europe ,161
+119,Lithuania,Europe ,65300
+120,Luxembourg,Europe ,2586
+121,Macao,Asia,119
+122,Madagascar,Africa ,592796
+123,Malawi,Africa ,118484
+124,Malaysia,Asia,330803
+125,Maldives,Asia,298
+126,Mali,Africa ,1240192 
+127,Malta,Europe ,316
+128,Marshall Islands,Pacific,181
+129,Martinique,South America,1128
+130,Mauritania,Africa ,1030000
+131,Mauritius,Africa ,2040
+132,Mayotte,Africa ,374
+133,Mexico,South America,1972550
+134,Micronesia,Pacific,2700
+135,Moldova,Europe ,33843
+136,Monaco,Europe ,2084
+137,Mongolia,Asia,1564116
+138,Montenegro,Europe ,13883
+139,Montserrat,South America,102
+140,Morocco,Africa ,446550
+141,Mozambique,Africa ,801590
+142,Myanmar,Asia,676579
+143,Namibia,Africa ,825615
+144,Nauru,Pacific,21
+145,Nepal,Asia,147516
+146,Netherlands,Europe ,41865
+147,New Caledonia,Pacific,18575
+148,New Zealand,Australia,263310
+149,Nicaragua,South America,130375 
+150,Niger,Africa ,1267000
+151,Nigeria,Africa ,923769 
+152,Niue,Pacific,262
+153,North Korea,Asia,120538
+154,North Macedonia,Europe ,25436
+155,Northern Mariana Islands,Pacific,464
+156,Norway,Europe ,385207
+157,Oman,Asia,309500
+158,Pakistan,Asia,881913
+159,Palau,Pacific,459
+160,Panama,South America,75417
+161,Papua New Guinea,Australia,462840
+162,Paraguay,South America,406752 
+163,Peru,South America,1285216
+164,Philippines,Asia,300000
+165,Poland,Europe ,312696
+166,Portugal,Europe ,92230
+167,Puerto Rico,South America,13792
+168,Qatar,Asia,11581
+169,RÃƒÂ©union,India,
+170,Romania,Europe ,238397
+171,Russia,Europe ,17098246
+172,Saint Barthelemy,South America,25
+173,Saint Helena,India,122
+174,Saint Kitts & Nevis,South America,261
+175,Saint Lucia,South America,617
+176,Saint Pierre & Miquelon,North America,242
+177,Samoa,Pacific,2831
+178,San Marino,Europe ,61
+179,Sao Tome & Principe,Africa ,964
+180,Saudi Arabia,Asia,2149690
+181,Serbia,Europe ,88499 
+182,Seychelles,Africa ,457
+183,Sierra Leone,Africa ,73252
+184,Singapore,Asia,736
+185,Sint Maarten,South America,34
+186,Slovakia,Europe ,49035
+187,Slovenia,Europe ,20271
+188,Solomon Islands,Pacific,28896
+189,Somalia,Africa ,637657
+190,South Africa,Africa ,1221037
+191,South Korea,Asia,100363
+192,Spain,Europe ,506030
+193,Sri Lanka,Asia,67240
+194,St. Vincent & Grenadines,South America,389
+195,State of Palestine,Asia,6020
+196,Suriname,South America,165940
+197,Sweden,Europe ,450295
+198,Switzerland,Europe ,41285 
+199,Syria,Africa ,185180
+200,Taiwan,Asia,36197
+201,Tajikistan,Asia,143100
+202,Tanzania,Africa ,947303
+203,Thailand,Asia,513120
+204,Timor-Leste,Asia,14950
+205,Togo,Africa ,56785
+206,Tokelau,Pacific,10
+207,Tonga,Pacific,748 
+208,Trinidad and Tobago,South America,5131
+209,Tunisia,Africa ,163610
+210,Turkey,Europe ,783562
+211,Turkmenistan,Asia,491210
+212,Turks and Caicos,South America,948
+213,Tuvalu,Pacific,25
+214,U.S. Virgin Islands,South America,346
+215,Uganda,Africa ,241038
+216,Ukraine,Europe ,603628
+217,United Arab Emirates,Asia,83600
+218,United Kingdom,Europe ,244376 
+219,United States,North America,9833520
+220,Uruguay,South America,176215
+221,Uzbekistan,Europe ,448978
+222,Vanuatu,Pacific,12189
+223,Venezuela,South America,916445
+224,Vietnam,Asia,331345
+225,Wallis & Futuna,Pacific,142
+226,Western Sahara,Africa ,272000
+227,Yemen,Asia,455503
+228,Zambia,Africa ,752617
+229,Zimbabwe,Africa ,390757

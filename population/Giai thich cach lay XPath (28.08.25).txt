@@ -1,0 +1,339 @@
+Nguôn dữ lieu: "https://web.archive.org/web/20250811123107/https://www.worldometers.info/world-population/population-by-country/"
+
+1️⃣ Cấu trúc cơ bản của XPath
+
+// → chọn mọi thẻ ở bất kỳ đâu trong HTML.
+
+/ → chọn thẻ con trực tiếp.
+
+tagname → tên thẻ, ví dụ table, tr, td.
+
+@attribute → lấy giá trị của thuộc tính, ví dụ @href, @data-order.
+
+[n] → chọn vị trí n-th trong danh sách kết quả (1-based).
+
+[condition] → lọc theo điều kiện, ví dụ [contains(@class,'table')] chọn các thẻ có class chứa “table”.
+
+text() → lấy nội dung văn bản bên trong thẻ.
+
+
+
+2️⃣ Cách lấy quốc gia
+
+Trong trang:
+
+<table class="table table-striped table-bordered">
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td><a href="/world-population/china-population/">China</a></td>
+      <td>1,463,865,525</td>
+      ...
+    </tr>
+  </tbody>
+</table>
+
+Mình muốn lấy tên quốc gia:
+
+def parse(self, response):
+    # Lấy danh sách quốc gia + link chi tiết
+    countries = response.xpath("//table[contains(@class,'table')]/tbody/tr/td[2]/a")
+    for country in countries:
+        name = country.xpath(".//text()").get()
+        link = country.xpath(".//@href").get()
+        if link and name:
+            yield response.follow(
+                link,
+                callback=self.parse_country,
+                meta={"country_name": name.strip()}
+            )
+1. countries = response.xpath("//table[contains(@class,'table')]/tbody/tr/td[2]/a")
+
+//table[contains(@class,'table')] → chọn bảng có class chứa chữ "table".
+
+/tbody/tr/td[2]/a → đi sâu vào trong bảng:
+
+tbody/tr → lấy từng dòng (<tr>).
+
+td[2] → lấy ô thứ 2 (cột tên quốc gia).
+
+/a → trong ô đó có thẻ <a> (chứa link + tên quốc gia).
+👉 Kết quả: một danh sách tất cả các thẻ <a> chứa tên quốc gia.
+
+2. for country in countries:
+
+Lặp qua từng quốc gia (mỗi country là một Selector tương ứng với thẻ <a>).
+
+3. name = country.xpath(".//text()").get()
+
+.//text() → lấy nội dung text bên trong thẻ <a>.
+
+.get() → lấy giá trị đầu tiên (vd: "Vietnam", "China"…).
+
+4. link = country.xpath(".//@href").get()
+
+.//@href → lấy thuộc tính href trong thẻ <a>.
+
+Kết quả sẽ là đường dẫn kiểu: "/world-population/vietnam-population/".
+
+
+5. if link and name:
+
+Kiểm tra xem cả link và name đều tồn tại thì mới tiếp tục.
+
+
+6. yield response.follow(...)
+
+response.follow(link, ...) → tự động nối link với domain gốc để tạo URL đầy đủ.
+
+Ví dụ: "/world-population/vietnam-population/" → https://www.worldometers.info/world-population/vietnam-population/
+
+callback=self.parse_country → sau khi tải trang chi tiết quốc gia, Scrapy sẽ gọi hàm parse_country.
+
+meta={"country_name": name.strip()} → truyền thêm dữ liệu country_name (tên quốc gia đã loại bỏ khoảng trắng) sang parse_country.
+
+
+3️⃣ Cách lấy dân số và năm cua quoc gia tuong ung
+
+def parse_country(self, response):
+        country_name = response.meta["country_name"]
+
+        # Lấy bảng "Population by Year" trong trang chi tiết
+        rows = response.xpath("//table[contains(@class,'table')]/tbody/tr")
+        for row in rows:
+            year = row.xpath("td[1]/text()").get()
+            population = row.xpath("td[2]/@data-order").get()  # dùng data-order để lấy số nguyên
+            if year and population:
+                try:
+                    year_int = int(year.strip())
+                    pop_int = int(population.strip())
+                    self.writer.writerow([country_name, year_int, pop_int])
+                    yield {
+                        "country": country_name,
+                        "year": year_int,
+                        "population": pop_int
+                    }
+                except ValueError:
+                    continue  # nếu parse lỗi thì bỏ qua
+
+1. country_name = response.meta["country_name"]
+
+Đây là dữ liệu được truyền từ hàm parse bằng meta={...}.
+
+Nhờ đó trong trang chi tiết ta vẫn biết đang crawl cho quốc gia nào.
+👉 Ví dụ: "Vietnam".
+
+2. rows = response.xpath("//table[contains(@class,'table')]/tbody/tr")
+
+Chọn tất cả các dòng (<tr>) trong bảng chứa dữ liệu Population by Year.
+
+Mỗi row sẽ có nhiều <td> (cột dữ liệu).
+
+3. year = row.xpath("td[1]/text()").get()
+
+Lấy text ở cột 1 (năm).
+👉 Ví dụ: "2025".
+
+4. population = row.xpath("td[2]/@data-order").get()
+
+Lấy giá trị trong cột 2.
+
+Tại sao dùng @data-order?
+
+Trong HTML, số dân thường hiển thị có dấu phẩy "1,463,865".
+
+Nhưng trong <td> có thêm thuộc tính data-order="1463865525". Đây là số nguyên chuẩn, dễ xử lý.
+👉 Nên lấy data-order để tránh lỗi khi convert.
+
+5. if year and population:
+
+Chỉ xử lý khi cả năm và dân số tồn tại.
+
+6. Parse dữ liệu
+year_int = int(year.strip())
+pop_int = int(population.strip())
+
+
+strip() → xóa khoảng trắng.
+int(...) → chuyển từ chuỗi sang số nguyên.
+
+7. Ghi ra CSV
+self.writer.writerow([country_name, year_int, pop_int])
+
+
+Ghi một dòng vào file CSV với cấu trúc:
+country, year, population
+
+8. Yield ra item
+yield {
+    "country": country_name,
+    "year": year_int,
+    "population": pop_int
+}
+
+Scrapy sẽ trả dữ liệu này cho pipeline hoặc lưu nếu dùng -o output.json/csv.
+
+9. except ValueError: continue
+
+Nếu int() bị lỗi (ví dụ gặp chữ "Year" thay vì số) thì bỏ qua dòng đó.
+
+
+Tóm lại:
+Hàm parse_country này sẽ:
+
+Lấy tên quốc gia từ meta.
+
+Truy cập bảng dân số theo năm.
+
+Parse năm và dân số (dạng số nguyên).
+
+Ghi vào CSV + yield ra Scrapy item.
+
+
+
+
+
+4️⃣ Cách lấy bảng “Population by Year”
+
+HTML ví dụ:
+
+<tr>
+  <td>2025</td>
+  <td data-order="1463865525">1,463,865,525</td>
+</tr>
+
+
+XPath để lấy năm và dân số:
+
+rows = response.xpath("//table[contains(@class,'table')]/tbody/tr")
+for row in rows:
+    year = row.xpath("td[1]/text()").get()           # cột 1
+    population = row.xpath("td[2]/@data-order").get() # cột 2, thuộc tính data-order
+
+Giải thích:
+
+td[1] → cột 1 là năm
+
+td[2]/@data-order → cột 2 là dân số (lấy trực tiếp số nguyên từ attribute data-order)
+
+row.xpath(...) → tìm trong thẻ <tr> hiện tại, không ảnh hưởng thẻ khác
+
+
+5️⃣ Lời khuyên
+
+Xem HTML → xác định bảng, hàng, cột mà bạn muốn
+
+Dùng contains(@class,'xxx') để tránh class động hoặc nhiều class
+
+Chọn text() khi muốn nội dung hiển thị, chọn @attribute khi muốn giá trị thuộc tính
+
+Dùng [n] để chọn cột cụ thể
+
+HTML ví dụ rút gọn
+<html>
+  <body>
+    <table class="table table-striped table-bordered">
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th><span>Country (or dependency)</span></th>
+          <th>Population</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><a href="/world-population/china-population/">China</a></td>
+          <td data-order="1463865525">1,463,865,525</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><a href="/world-population/india-population/">India</a></td>
+          <td data-order="1416096094">1,416,096,094</td>
+        </tr>
+      </tbody>
+    </table>
+  </body>
+</html>
+
+
+Sơ đồ cây HTML
+html
+└── body
+    └── table[@class="table table-striped table-bordered"]
+        ├── thead
+        │   └── tr
+        │       ├── th  -> "Rank"
+        │       ├── th
+        │       │   └── span -> "Country (or dependency)"
+        │       └── th -> "Population"
+        └── tbody
+            ├── tr
+            │   ├── td -> "1"
+            │   ├── td
+            │   │   └── a[@href="/world-population/china-population/"] -> "China"
+            │   └── td[@data-order="1463865525"] -> "1,463,865,525"
+            └── tr
+                ├── td -> "2"
+                ├── td
+                │   └── a[@href="/world-population/india-population/"] -> "India"
+                └── td[@data-order="1416096094"] -> "1,416,096,094"
+
+
+Ví dụ XPath đi qua cây
+
+Chọn tất cả các quốc gia:
+
+//table[contains(@class,'table')]/tbody/tr/td[2]/a
+
+
+//table[contains(@class,'table')] → bảng
+
+/tbody/tr → từng hàng
+
+/td[2]/a → cột thứ 2 chứa <a>
+
+Lấy năm và dân số từ bảng chi tiết (trong trang mỗi quốc gia):
+
+//table[contains(@class,'table')]/tbody/tr
+td[1]/text()        -> năm
+td[2]/@data-order    -> dân số nguyên
+
+
+html
+└── body
+    └── table[@class="table table-striped table-bordered"]  ← Bảng chứa dữ liệu
+        ├── thead
+        │   └── tr
+        │       ├── th  -> "Rank"
+        │       ├── th
+        │       │   └── span -> "Country (or dependency)"
+        │       └── th -> "Population"
+        └── tbody
+            ├── tr  ← Hàng 1 (XPath sẽ lặp qua từng tr)
+            │   ├── td -> "1"         (cột thứ 1: rank)
+            │   ├── td
+            │   │   └── a[@href="/world-population/china-population/"] -> "China"  ← **XPath chọn node này**
+            │   └── td[@data-order="1463865525"] -> "1,463,865,525"  ← **XPath lấy data-order**
+            └── tr  ← Hàng 2
+                ├── td -> "2"
+                ├── td
+                │   └── a[@href="/world-population/india-population/"] -> "India"  ← **XPath chọn node này**
+                └── td[@data-order="1416096094"] -> "1,416,096,094"  ← **XPath lấy data-order**
+
+🔹 Highlight các node XPath
+XPath	Node được chọn
+//table[contains(@class,'table')]/tbody/tr/td[2]/a	Link tên quốc gia (China, India)
+//table[contains(@class,'table')]/tbody/tr/td[1]/text()	Năm (cột 1)
+//table[contains(@class,'table')]/tbody/tr/td[2]/@data-order	Dân số (cột 2, dạng số nguyên)
+
+
+Cách hình dung
+
+//table/... → đi đến bảng
+
+/tbody/tr → lặp qua từng hàng (mỗi tr = 1 quốc gia hoặc 1 năm)
+
+td[1] / td[2] → cột cụ thể
+
+a / @data-order → lấy giá trị hiển thị hoặc thuộc tính

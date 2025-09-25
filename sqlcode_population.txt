@@ -1,0 +1,39 @@
+# 1. Rank the population in top 10 countries 
+db.population.find({ year: 2025 })
+             .sort({ population: -1 })
+             .limit(10);
+
+
+# 2. Rank the population in the Asia
+db.population.find(
+    { 
+        country: { 
+            $in: ["China","India","Indonesia","Pakistan","Bangladesh","Japan","Philippines",
+                  "Vietnam","Turkey","Iran","Thailand","Myanmar","South Korea","Iraq",
+                  "Afghanistan","Saudi Arabia","Uzbekistan","Malaysia","Yemen","Nepal"] 
+        },
+        year: 2025
+    },
+    { _id: 0, country: 1, population: 1 }
+).sort({ population: -1 });
+
+
+# 2. Rank the population in the South East Asia
+db.population.find(
+    { 
+        country: { 
+            $in: ["Vietnam","Thailand","Malaysia","Singapore","Indonesia","Philippines","Myanmar","Cambodia","Laos","Brunei","Timor-Leste"] 
+        },
+        year: 2025
+    },
+    { _id: 0, country: 1, population: 1 }
+).sort({ population: -1 }).limit(10);
+
+# 3. Population of Việt Nam yearly 
+db.population.find(
+    { country: "Vietnam" },
+    { _id: 0, year: 1, population: 1 }
+).sort({ year: 1 });
+
+
+

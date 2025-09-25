@@ -1,0 +1,15 @@
+scrapy startproject countries
+
+scrapy genspider countries https://web.archive.org/web/20250811123107/https://www.worldometers.info/world-population/population-by-country/
+
+scrapy shell
+
+fetch("https://web.archive.org/web/20250811123107/https://www.worldometers.info/world-population/population-by-country/")
+r = scrapy.Request(url="https://web.archive.org/web/20250811123107/https://www.worldometers.info/world-population/population-by-country/")
+
+fetch(r)
+response.body
+view(response)
+
+"file:///C:/Users/DELL/AppData/Local/Temp/tmprk5puec3.html"
+
